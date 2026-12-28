@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#170709">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>阿遥给落落的跨年</title>
+  <meta name="description" content="2026 → 2027 · 一封可以慢慢拆开的跨年信">
+  <meta property="og:title" content="阿遥给落落的跨年">
+  <meta property="og:description" content="2026 的最后一封长信，写给 2027 的我们">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <canvas id="fireworks" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-dots" id="ambient-dots" aria-hidden="true"></div>
+
+  <div class="lantern lantern-left" aria-hidden="true">
+    <span class="lantern-string"></span>
+    <span class="lantern-cap"></span>
+    <span class="lantern-body">福</span>
+    <span class="lantern-bottom"></span>
+    <span class="lantern-tassel"></span>
+  </div>
+  <div class="lantern lantern-right" aria-hidden="true">
+    <span class="lantern-string"></span>
+    <span class="lantern-cap"></span>
+    <span class="lantern-body">新</span>
+    <span class="lantern-bottom"></span>
+    <span class="lantern-tassel"></span>
+  </div>
+
+  <main class="shell">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">跨</div>
+        <div class="brand-name" id="brand-name">阿遥给落落的跨年</div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="sound-btn" type="button" title="音效开关" aria-label="音效开关" aria-pressed="false">♪</button>
+        <button class="pill-btn edit-pill" id="open-editor-btn" type="button">✎ 编辑这封信</button>
+      </div>
+    </header>
+
+    <section class="load-error hidden" id="load-error" role="alert">
+      <div class="load-error-mark" aria-hidden="true">新</div>
+      <h2>这封信暂时没有打开</h2>
+      <p id="load-error-text">请稍后再试。</p>
+      <button class="primary-btn small" id="retry-load" type="button">重新打开</button>
+    </section>
+
+    <section class="cover-view" id="cover-view" aria-label="跨年信封面">
+      <div class="cover-eyebrow" id="cover-eyebrow">2026 → 2027 · 阿遥 写给 落落</div>
+      <div class="envelope-stage">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap" aria-hidden="true"></div>
+          <div class="stamp" aria-hidden="true"><div class="stamp-inner" id="stamp-text">跨年<br>邮戳</div></div>
+          <div class="postmark" id="postmark">DEC 31 → JAN 01<br>2026 → 2027</div>
+          <div class="inner-letter" id="inner-letter">
+            <div class="letter-date" id="letter-date">2026.12.28 · 阿遥</div>
+            <h2 id="cover-letter-title">阿遥给落落的跨年</h2>
+            <p id="cover-letter-text">落落，一年又要翻页了。有些话不想等到零点才说，写进了几封信里，想陪你慢慢拆到新的一年。</p>
+            <p class="inner-letter-note">这封跨年信需要一点点拆开。准备好和我一起跨年了吗？</p>
+          </div>
+          <div class="envelope-pocket" aria-hidden="true"></div>
+          <div class="envelope-address">
+            <div class="address-label">TO · 收信人</div>
+            <div class="address-to" id="cover-recipient">落落</div>
+            <div class="address-sub" id="cover-subtitle">2026 的最后一封长信，写给 2027 的我们</div>
+          </div>
+          <button class="wax-seal" id="wax-seal" type="button" aria-label="点开封蜡拆开跨年信">新</button>
+          <div class="seal-hint" id="seal-hint">轻点封蜡 · 拆开阿遥的跨年信</div>
+        </div>
+      </div>
+      <div class="cover-actions" id="cover-actions">
+        <div class="newyear-badge">✦ 2026 → 2027 · 跨年专属 ✦</div>
+        <div class="countdown-card">
+          <div class="countdown-label" id="countdown-label">距离 2027 的第一秒</div>
+          <div class="countdown-time" id="countdown-time">…</div>
+          <div class="countdown-sub" id="countdown-sub">2026.12.31 → 2027.01.01 · 跨年快乐</div>
+        </div>
+      </div>
+      <div class="cover-foot" id="cover-foot">
+        共 <span id="cover-chapter-count">5</span> 封跨年信 · 从 2026 慢慢走向 2027
+      </div>
+    </section>
+
+    <section class="journey-view hidden" id="journey-view" aria-label="跨年信正文">
+      <div class="journey-head">
+        <div class="journey-meta">
+          <span id="journey-progress-label">第 1 封 / 共 5 封</span>
+          <button class="text-btn" id="open-map-inline" type="button">查看信件目录</button>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <article class="chapter-card" id="chapter-card"></article>
+      <div class="prev-row">
+        <button class="text-btn" id="prev-chapter-btn" type="button">← 重读上一封</button>
+        <button class="text-btn" id="back-cover-btn" type="button">回到信封</button>
+      </div>
+    </section>
+
+    <nav class="bottom-dock hidden" id="bottom-dock" aria-label="底部导航">
+      <button class="dock-btn" id="dock-cover" type="button"><span aria-hidden="true">✉</span><span>信封</span></button>
+      <button class="dock-btn active" id="dock-journey" type="button"><span aria-hidden="true">❖</span><span>故事</span></button>
+      <button class="dock-btn" id="dock-map" type="button"><span aria-hidden="true">⌘</span><span>目录</span></button>
+      <button class="dock-btn" id="dock-share" type="button"><span aria-hidden="true">↗</span><span>分享</span></button>
+    </nav>
+  </main>
+
+  <div class="modal-backdrop hidden" id="map-modal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="map-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h3 id="map-title">信件目录</h3>
+        <button class="close-btn" type="button" data-close="map-modal" aria-label="关闭">×</button>
+      </div>
+      <p class="help-text map-help">已经拆开过的信可以随时重读；还没解锁的信，就跟着前面的线索慢慢走近吧。</p>
+      <div class="map-list" id="map-list"></div>
+      <div class="next-row"><button class="ghost-btn small" id="restart-journey-btn" type="button">从头重新拆一遍</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="gate-modal">
+    <div class="sheet centered" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="sheet-head">
+        <h3 id="gate-title">这封信有一个小暗号</h3>
+        <button class="close-btn" type="button" data-close="gate-modal" aria-label="关闭">×</button>
+      </div>
+      <p class="help-text gate-help">输入写信人告诉你的暗号，就能拆开信封。</p>
+      <div class="field"><input id="gate-input" type="text" autocomplete="off" placeholder="输入暗号" aria-label="拆信暗号"></div>
+      <div class="gate-error" id="gate-error" role="alert"></div>
+      <div class="next-row"><button class="primary-btn gate-submit" id="gate-submit" type="button">确认开启</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="share-modal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h3 id="share-title">把这页故事递给 TA</h3>
+        <button class="close-btn" type="button" data-close="share-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="form-card share-card">
+        <h4>专属链接</h4>
+        <p class="help-text">文字和照片已经保存在这个链接后面；把链接发给 TA，就可以一起打开这封跨年信。</p>
+        <div class="share-url" id="share-url"></div>
+        <div class="button-stack">
+          <button class="primary-btn small" id="copy-share-url" type="button">复制专属链接</button>
+          <button class="ghost-btn small" id="native-share" type="button">用系统分享</button>
+        </div>
+      </div>
+      <p class="share-note">链接本身就是邀请。拿到链接的人都可以打开，也可以点右上角「编辑这封信」。请只分享给你信任的人。</p>
+    </div>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="照片大图">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="上一张">‹</button>
+    <img id="lightbox-img" src="" alt="">
+    <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="下一张">›</button>
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <div class="editor-overlay hidden" id="editor-overlay">
+    <div class="editor-top">
+      <div>
+        <strong id="editor-title">编辑跨年信</strong>
+        <div class="help-text editor-sub" id="editor-status">修改后点击「保存并预览」，会同步到这个专属链接。</div>
+      </div>
+      <div class="editor-top-btns">
+        <button class="mini-btn" id="editor-close" type="button">返回</button>
+        <button class="primary-btn small" id="editor-apply" type="button">保存并预览</button>
+      </div>
+    </div>
+    <div class="editor-tabs" role="tablist" aria-label="编辑器分类">
+      <button class="editor-tab active" data-editor-tab="basic" type="button" role="tab" aria-selected="true">封面与整体</button>
+      <button class="editor-tab" data-editor-tab="chapters" type="button" role="tab" aria-selected="false">信件章节</button>
+      <button class="editor-tab" data-editor-tab="share" type="button" role="tab" aria-selected="false">分享与备份</button>
+    </div>
+    <div class="editor-body" id="editor-body"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这封跨年信需要开启 JavaScript 才能拆开。</div>
+  </noscript>
+
+  <script src="static/bridge.js"></script>
+  <script src="static/app.js" defer></script>
+</body>
+</html>
